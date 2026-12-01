@@ -1,4 +1,4 @@
--- Testcases for functions in cmath. 
+-- Testcases for functions in cmath.  
 -- 
 -- Each line takes the form:
 --
