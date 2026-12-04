@@ -33,6 +33,11 @@ double parse_number(const std::string& token) {
     if (end == token.c_str() || end != token.c_str() + token.size()) {
         throw std::runtime_error("invalid numeric token: " + token);
     }
+    if (errno == ERANGE && std::isinf(value)) {
+        // Reject finite decimal overflow (for example, 1e309). Explicit
+        // infinity tokens are accepted by strtod without ERANGE.
+        throw std::runtime_error("numeric overflow: " + token);
+    }
     if (errno == ERANGE && value == 0.0) {
         // A value below the representable range rounds to signed zero.
         return value;
