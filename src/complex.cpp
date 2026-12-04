@@ -126,8 +126,59 @@ Complex exp(Complex value) noexcept { return from_std(std::exp(to_std(value))); 
 Complex log(Complex value) noexcept { return from_std(std::log(to_std(value))); }
 Complex log10(Complex value) noexcept { return from_std(std::log10(to_std(value))); }
 Complex sqrt(Complex value) noexcept { return from_std(std::sqrt(to_std(value))); }
-Complex sin(Complex value) noexcept { return from_std(std::sin(to_std(value))); }
-Complex cos(Complex value) noexcept { return from_std(std::cos(to_std(value))); }
+Complex sin(Complex value) noexcept {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double inf = std::numeric_limits<double>::infinity();
+    const double x = value.real;
+    const double y = value.imag;
+
+    if (y == 0.0) {
+        if (std::isfinite(x)) {
+            return {std::sin(x), std::copysign(0.0, y * std::cos(x))};
+        }
+        return {nan, 0.0};
+    }
+    if (std::isinf(y)) {
+        if (std::isfinite(x)) {
+            if (x == 0.0) return {x, std::copysign(inf, y)};
+            return {std::copysign(inf, std::sin(x)),
+                    std::copysign(inf, std::cos(x) * y)};
+        }
+        return {nan, inf};
+    }
+    if (std::isnan(y)) {
+        return x == 0.0 ? Complex{x, nan} : Complex{nan, nan};
+    }
+    if (!std::isfinite(x)) return {nan, nan};
+    return from_std(std::sin(to_std(value)));
+}
+
+Complex cos(Complex value) noexcept {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double inf = std::numeric_limits<double>::infinity();
+    const double x = value.real;
+    const double y = value.imag;
+
+    if (y == 0.0) {
+        if (std::isfinite(x)) {
+            return {std::cos(x), std::copysign(0.0, -std::sin(x) * y)};
+        }
+        return {nan, 0.0};
+    }
+    if (std::isinf(y)) {
+        if (std::isfinite(x)) {
+            if (x == 0.0) return {inf, std::copysign(0.0, -std::sin(x) * y)};
+            return {std::copysign(inf, std::cos(x)),
+                    std::copysign(inf, -std::sin(x) * y)};
+        }
+        return {inf, nan};
+    }
+    if (std::isnan(y)) {
+        return x == 0.0 ? Complex{nan, 0.0} : Complex{nan, nan};
+    }
+    if (!std::isfinite(x)) return {nan, nan};
+    return from_std(std::cos(to_std(value)));
+}
 Complex tan(Complex value) noexcept {
     const double nan = std::numeric_limits<double>::quiet_NaN();
     // C99 Annex G / CPython-compatible invalid cases: a non-finite real
@@ -135,8 +186,61 @@ Complex tan(Complex value) noexcept {
     if (value.imag == 0.0 && !std::isfinite(value.real)) return {nan, nan};
     return from_std(std::tan(to_std(value)));
 }
-Complex sinh(Complex value) noexcept { return from_std(std::sinh(to_std(value))); }
-Complex cosh(Complex value) noexcept { return from_std(std::cosh(to_std(value))); }
+Complex sinh(Complex value) noexcept {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double x = value.real;
+    const double y = value.imag;
+
+    if (y == 0.0) {
+        if (std::isfinite(x)) return {std::sinh(x), y};
+        if (std::isinf(x)) return {x, y};
+        return {nan, y};
+    }
+    if (std::isinf(y)) {
+        if (std::isinf(x)) return {x, nan};
+        if (x == 0.0) return {0.0, nan};
+        return {nan, nan};
+    }
+    if (std::isnan(y)) {
+        if (x == 0.0) return {0.0, nan};
+        if (std::isinf(x)) return {x, nan};
+        return {nan, nan};
+    }
+    if (std::isinf(x)) {
+        const double inf = std::numeric_limits<double>::infinity();
+        return {std::copysign(inf, x), std::copysign(inf, std::cos(y) * x)};
+    }
+    if (std::isnan(x)) return {nan, nan};
+    return from_std(std::sinh(to_std(value)));
+}
+
+Complex cosh(Complex value) noexcept {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double inf = std::numeric_limits<double>::infinity();
+    const double x = value.real;
+    const double y = value.imag;
+
+    if (y == 0.0) {
+        if (std::isfinite(x)) return {std::cosh(x), std::copysign(0.0, std::sinh(x) * y)};
+        if (std::isinf(x)) return {inf, std::copysign(0.0, x * y)};
+        return {nan, 0.0};
+    }
+    if (std::isinf(y)) {
+        if (std::isinf(x)) return {inf, nan};
+        if (x == 0.0) return {nan, 0.0};
+        return {nan, nan};
+    }
+    if (std::isnan(y)) {
+        if (x == 0.0) return {nan, 0.0};
+        if (std::isinf(x)) return {inf, nan};
+        return {nan, nan};
+    }
+    if (std::isinf(x)) {
+        return {std::copysign(inf, std::cos(y)), std::copysign(inf, std::sin(y) * x)};
+    }
+    if (std::isnan(x)) return {nan, nan};
+    return from_std(std::cosh(to_std(value)));
+}
 Complex tanh(Complex value) noexcept {
     const double nan = std::numeric_limits<double>::quiet_NaN();
     // Avoid platform-dependent preservation of a zero component when the
