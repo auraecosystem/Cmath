@@ -230,7 +230,10 @@ Complex cosh(Complex value) noexcept {
 
     if (y == 0.0) {
         if (std::isfinite(x)) return {std::cosh(x), std::copysign(0.0, std::sinh(x) * y)};
-        if (std::isinf(x)) return {inf, std::copysign(0.0, x * y)};
+        if (std::isinf(x)) {
+            const bool negative_zero = std::signbit(x) != std::signbit(y);
+            return {inf, std::copysign(0.0, negative_zero ? -1.0 : 1.0)};
+        }
         return {nan, 0.0};
     }
     if (std::isinf(y)) {
