@@ -38,8 +38,8 @@ jobs:
           mkdir -p build/reports
           PYTHONPATH=src:tests pytest -v tests --junitxml=build/reports/junit-pytest-${{ runner.os }}.xml
 
-      - name: Run C99 complex-libm reference vectors with fenv checks
-        run: make run-cli-lib
+      - name: Run C99 libm vectors with floating-point environment checks
+        run: make run-cli-lib TESTFILE=cmath/tests/conformance/cmath_reference.math
 
       - name: Upload JUnit XML test reports
         if: always()
