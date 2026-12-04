@@ -1,0 +1,213 @@
+python3 libm/Build/run_testcases_with_fenv.py cmath/tests/conformance/cmath_reference.math --lib build/libm_complex_wrap.so --max-ulp 2 --subnormal-max-ulp 4
+C99 libm: 1069/1279 passed
+[FAIL] acos1004 (acos): real: unexpected NaN
+[FAIL] acos1005 (acos): real: unexpected NaN
+[FAIL] acos1006 (acos): real: unexpected NaN
+[FAIL] acos1007 (acos): real: unexpected NaN
+[FAIL] acos1008 (acos): real: unexpected NaN
+[FAIL] acos1009 (acos): real: unexpected NaN
+[FAIL] acos1016 (acos): real: unexpected NaN
+[FAIL] acos1017 (acos): real: unexpected NaN
+[FAIL] acos1018 (acos): imag: unexpected NaN
+[FAIL] acos1019 (acos): imag: unexpected NaN
+[FAIL] acos1024 (acos): real: unexpected NaN
+[FAIL] acos1025 (acos): real: unexpected NaN
+[FAIL] acos1026 (acos): real: unexpected NaN
+[FAIL] acos1027 (acos): real: unexpected NaN
+[FAIL] acos1032 (acos): real: unexpected NaN
+[FAIL] acos1033 (acos): real: unexpected NaN
+[FAIL] acosh1002 (acosh): imag: unexpected NaN
+[FAIL] acosh1003 (acosh): imag: unexpected NaN
+[FAIL] acosh1004 (acosh): imag: unexpected NaN
+[FAIL] acosh1005 (acosh): imag: unexpected NaN
+[FAIL] acosh1014 (acosh): imag: unexpected NaN
+[FAIL] acosh1015 (acosh): imag: unexpected NaN
+[FAIL] acosh1016 (acosh): real: unexpected NaN
+[FAIL] acosh1017 (acosh): real: unexpected NaN
+[FAIL] acosh1024 (acosh): imag: unexpected NaN
+[FAIL] acosh1025 (acosh): imag: unexpected NaN
+[FAIL] acosh1026 (acosh): imag: unexpected NaN
+[FAIL] acosh1027 (acosh): imag: unexpected NaN
+[FAIL] acosh1032 (acosh): imag: unexpected NaN
+[FAIL] acosh1033 (acosh): imag: unexpected NaN
+[FAIL] asin0002 (asin): real: signed-zero mismatch
+[FAIL] asin0205 (asin): real: signed-zero mismatch
+[FAIL] asin1000 (asin): real: signed-zero mismatch
+[FAIL] asin1008 (asin): real: unexpected NaN
+[FAIL] asin1009 (asin): real: unexpected NaN
+[FAIL] asin1010 (asin): real: unexpected NaN
+[FAIL] asin1012 (asin): real: unexpected NaN
+[FAIL] asin1014 (asin): imag: unexpected NaN
+[FAIL] asin1018 (asin): real: unexpected NaN
+[FAIL] asin1019 (asin): real: unexpected NaN
+[FAIL] asin1020 (asin): real: unexpected NaN
+[FAIL] asin1021 (asin): real: unexpected NaN
+[FAIL] asin1023 (asin): imag: unexpected NaN
+[FAIL] asin1028 (asin): real: unexpected NaN
+[FAIL] asin1029 (asin): real: unexpected NaN
+[FAIL] asin1030 (asin): real: unexpected NaN
+[FAIL] asin1034 (asin): real: unexpected NaN
+[FAIL] asin1035 (asin): real: unexpected NaN
+[FAIL] asin1036 (asin): real: unexpected NaN
+[FAIL] asinh0002 (asinh): real: signed-zero mismatch
+[FAIL] asinh0012 (asinh): real: signed-zero mismatch
+[FAIL] asinh0049 (asinh): real: signed-zero mismatch
+[FAIL] asinh0051 (asinh): real: signed-zero mismatch
+[FAIL] asinh0053 (asinh): real: signed-zero mismatch
+[FAIL] asinh0055 (asinh): real: signed-zero mismatch
+[FAIL] asinh0057 (asinh): real: signed-zero mismatch
+[FAIL] asinh0059 (asinh): real: signed-zero mismatch
+[FAIL] asinh0061 (asinh): real: signed-zero mismatch
+[FAIL] asinh0063 (asinh): real: 8983908561067079577 ULP (limit 2)
+[FAIL] asinh0065 (asinh): real: 9173210622427125574 ULP (limit 2)
+[FAIL] asinh0067 (asinh): real: 9217219740533000298 ULP (limit 2)
+[FAIL] asinh0069 (asinh): real: 9230975256342730943 ULP (limit 2)
+[FAIL] asinh0071 (asinh): real: 9260958659572300796 ULP (limit 2)
+[FAIL] asinh0073 (asinh): real: 9289591871933249957 ULP (limit 2)
+[FAIL] asinh0075 (asinh): real: 9298546369708495326 ULP (limit 2)
+[FAIL] asinh0205 (asinh): real: 9298908287679788772 ULP (limit 2)
+[FAIL] asinh0225 (asinh): real: signed-zero mismatch
+[FAIL] asinh1002 (asinh): real: signed-zero mismatch
+[FAIL] asinh1004 (asinh): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] asinh1005 (asinh): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] asinh1010 (asinh): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] asinh1011 (asinh): real: unexpected NaN
+[FAIL] asinh1016 (asinh): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] asinh1017 (asinh): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] asinh1020 (asinh): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] asinh1024 (asinh): imag: unexpected NaN
+[FAIL] asinh1025 (asinh): imag: unexpected NaN
+[FAIL] asinh1030 (asinh): imag: unexpected NaN
+[FAIL] asinh1031 (asinh): real: unexpected NaN
+[FAIL] asinh1032 (asinh): imag: unexpected NaN
+[FAIL] asinh1033 (asinh): imag: unexpected NaN
+[FAIL] asinh1036 (asinh): imag: unexpected NaN
+[FAIL] atan0039 (atan): real: signed-zero mismatch
+[FAIL] atan0041 (atan): real: signed-zero mismatch
+[FAIL] atan0043 (atan): real: signed-zero mismatch
+[FAIL] atan0045 (atan): real: signed-zero mismatch
+[FAIL] atan0047 (atan): real: signed-zero mismatch
+[FAIL] atan0049 (atan): real: signed-zero mismatch
+[FAIL] atan0051 (atan): real: signed-zero mismatch
+[FAIL] atan0053 (atan): real: 9219506113849350705 ULP (limit 2)
+[FAIL] atan0055 (atan): real: 9219506113849350705 ULP (limit 2)
+[FAIL] atan0057 (atan): real: 9219506113849350705 ULP (limit 2)
+[FAIL] atan0059 (atan): real: 9219506113849350705 ULP (limit 2)
+[FAIL] atan0061 (atan): real: 9219506113849350705 ULP (limit 2)
+[FAIL] atan0063 (atan): real: 9219506113849350705 ULP (limit 2)
+[FAIL] atan0065 (atan): real: 9219506113849350705 ULP (limit 2)
+[FAIL] atan0205 (atan): real: 9219506113849350705 ULP (limit 2)
+[FAIL] atan1000 (atan): real: signed-zero mismatch
+[FAIL] atan1002 (atan): real: signed-zero mismatch
+[FAIL] atan1006 (atan): real: unexpected NaN
+[FAIL] atan1007 (atan): real: unexpected NaN
+[FAIL] atan1008 (atan): real: unexpected NaN
+[FAIL] atan1012 (atan): real: unexpected NaN; imag: unexpected NaN
+[FAIL] atan1018 (atan): real: unexpected NaN
+[FAIL] atan1019 (atan): real: unexpected NaN
+[FAIL] atan1020 (atan): real: unexpected NaN
+[FAIL] atan1023 (atan): real: unexpected NaN; imag: unexpected NaN
+[FAIL] atan1030 (atan): real: unexpected NaN
+[FAIL] atan1031 (atan): real: unexpected NaN
+[FAIL] atan1032 (atan): real: unexpected NaN
+[FAIL] atan1038 (atan): real: unexpected NaN
+[FAIL] atan1039 (atan): real: unexpected NaN
+[FAIL] atan1040 (atan): real: unexpected NaN
+[FAIL] atanh0205 (atanh): real: signed-zero mismatch
+[FAIL] atanh0225 (atanh): real: signed-zero mismatch
+[FAIL] atanh1001 (atanh): real: unexpected NaN
+[FAIL] atanh1003 (atanh): real: signed-zero mismatch
+[FAIL] atanh1004 (atanh): real: signed-zero mismatch
+[FAIL] atanh1008 (atanh): real: signed-zero mismatch
+[FAIL] atanh1009 (atanh): real: unexpected NaN
+[FAIL] atanh1016 (atanh): real: signed-zero mismatch
+[FAIL] atanh1017 (atanh): real: signed-zero mismatch
+[FAIL] atanh1020 (atanh): real: signed-zero mismatch
+[FAIL] atanh1025 (atanh): real: unexpected NaN
+[FAIL] atanh1033 (atanh): real: unexpected NaN
+[FAIL] atanh1034 (atanh): real: signed-zero mismatch
+[FAIL] cosh0002 (cosh): imag: signed-zero mismatch
+[FAIL] cosh1001 (cosh): imag: unexpected NaN
+[FAIL] cosh1002 (cosh): imag: unexpected NaN
+[FAIL] cosh1011 (cosh): real: unexpected NaN
+[FAIL] cosh1012 (cosh): real: unexpected NaN
+[FAIL] cosh1018 (cosh): imag: unexpected NaN
+[FAIL] cosh1026 (cosh): real: unexpected NaN
+[FAIL] cosh1031 (cosh): imag: unexpected NaN
+[FAIL] cosh1032 (cosh): imag: unexpected NaN
+[FAIL] cosh1041 (cosh): real: unexpected NaN
+[FAIL] cosh1042 (cosh): real: unexpected NaN
+[FAIL] cosh1043 (cosh): imag: signed-zero mismatch
+[FAIL] cosh1044 (cosh): imag: unexpected NaN
+[FAIL] cosh1052 (cosh): real: unexpected NaN
+[FAIL] sinh0002 (sinh): real: signed-zero mismatch
+[FAIL] sinh1001 (sinh): real: unexpected NaN
+[FAIL] sinh1002 (sinh): real: unexpected NaN
+[FAIL] sinh1011 (sinh): real: unexpected NaN
+[FAIL] sinh1012 (sinh): real: unexpected NaN
+[FAIL] sinh1018 (sinh): real: unexpected NaN
+[FAIL] sinh1026 (sinh): real: unexpected NaN
+[FAIL] sinh1031 (sinh): real: unexpected NaN
+[FAIL] sinh1032 (sinh): real: unexpected NaN
+[FAIL] sinh1041 (sinh): real: unexpected NaN
+[FAIL] sinh1042 (sinh): real: unexpected NaN
+[FAIL] sinh1043 (sinh): real: signed-zero mismatch
+[FAIL] sinh1044 (sinh): real: unexpected NaN
+[FAIL] sinh1052 (sinh): real: unexpected NaN
+[FAIL] cos0002 (cos): imag: signed-zero mismatch
+[FAIL] cos1000 (cos): imag: signed-zero mismatch
+[FAIL] cos1005 (cos): imag: unexpected NaN
+[FAIL] cos1006 (cos): imag: unexpected NaN
+[FAIL] cos1007 (cos): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] cos1008 (cos): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] cos1009 (cos): imag: unexpected NaN
+[FAIL] cos1010 (cos): imag: unexpected NaN
+[FAIL] cos1013 (cos): imag: unexpected NaN
+[FAIL] cos1020 (cos): imag: unexpected NaN
+[FAIL] cos1021 (cos): imag: unexpected NaN
+[FAIL] cos1022 (cos): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] cos1023 (cos): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] cos1024 (cos): imag: unexpected NaN
+[FAIL] cos1025 (cos): imag: unexpected NaN
+[FAIL] cos1027 (cos): imag: unexpected NaN
+[FAIL] cos1035 (cos): imag: unexpected NaN
+[FAIL] cos1036 (cos): imag: unexpected NaN
+[FAIL] cos1037 (cos): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] cos1038 (cos): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] cos1039 (cos): imag: unexpected NaN
+[FAIL] cos1040 (cos): imag: unexpected NaN
+[FAIL] cos1046 (cos): imag: unexpected NaN
+[FAIL] cos1047 (cos): imag: unexpected NaN
+[FAIL] cos1048 (cos): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] cos1049 (cos): real: infinity/sign mismatch; imag: unexpected NaN
+[FAIL] cos1050 (cos): imag: unexpected NaN
+[FAIL] cos1051 (cos): imag: unexpected NaN
+[FAIL] sin0002 (sin): real: signed-zero mismatch
+[FAIL] sin1000 (sin): real: signed-zero mismatch
+[FAIL] sin1005 (sin): real: unexpected NaN
+[FAIL] sin1006 (sin): real: unexpected NaN
+[FAIL] sin1007 (sin): real: unexpected NaN; imag: infinity/sign mismatch
+[FAIL] sin1008 (sin): real: unexpected NaN; imag: infinity/sign mismatch
+[FAIL] sin1009 (sin): real: unexpected NaN
+[FAIL] sin1010 (sin): real: unexpected NaN
+[FAIL] sin1013 (sin): real: unexpected NaN
+[FAIL] sin1020 (sin): real: unexpected NaN
+[FAIL] sin1021 (sin): real: unexpected NaN
+[FAIL] sin1022 (sin): real: unexpected NaN; imag: infinity/sign mismatch
+[FAIL] sin1023 (sin): real: unexpected NaN; imag: infinity/sign mismatch
+[FAIL] sin1024 (sin): real: unexpected NaN
+[FAIL] sin1025 (sin): real: unexpected NaN
+[FAIL] sin1027 (sin): real: unexpected NaN
+[FAIL] sin1035 (sin): real: unexpected NaN; imag: infinity/sign mismatch
+[FAIL] sin1036 (sin): real: unexpected NaN; imag: infinity/sign mismatch
+[FAIL] sin1037 (sin): real: unexpected NaN
+[FAIL] sin1038 (sin): real: unexpected NaN
+[FAIL] sin1039 (sin): real: unexpected NaN; imag: infinity/sign mismatch
+[FAIL] sin1040 (sin): real: unexpected NaN; imag: infinity/sign mismatch
+[FAIL] sin1046 (sin): real: unexpected NaN; imag: infinity/sign mismatch
+[FAIL] sin1047 (sin): real: unexpected NaN; imag: infinity/sign mismatch
+[FAIL] sin1048 (sin): real: unexpected NaN
+[FAIL] sin1049 (sin): real: unexpected NaN
+[FAIL] sin1050 (sin): real: unexpected NaN; imag: infinity/sign mismatch
+[FAIL] sin1051 (sin): real: unexpected NaN; imag: infinity/sign mismatch
+make: *** [Makefile:43: run-cli-lib] Error 1
