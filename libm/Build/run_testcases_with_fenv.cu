@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import ctypes
 from pathlib import Path
-from typing import Callable
+from typing import Callable 
 
 
 def build_c99_libm_registry(
