@@ -38,17 +38,8 @@ jobs:
           mkdir -p build/reports
           PYTHONPATH=src:tests pytest -v tests --junitxml=build/reports/junit-pytest-${{ runner.os }}.xml
 
-      - name: Run CLI runner with C99 library and fenv checks
-        if: hashFiles('data/cmath_testcases.txt') != ''
-        run: |
-          mkdir -p build/reports
-          python3 src/cmath_runner_cli.py data/cmath_testcases.txt \
-            --lib build/libm_complex_wrap.* \
-            --check-flags \
-            --max-ulp 2 \
-            --subnormal-max-ulp 4 \
-            --format junit \
-            --output build/reports/junit-cmath-${{ runner.os }}.xml
+      - name: Run C99 complex-libm reference vectors with fenv checks
+        run: make run-cli-lib
 
       - name: Upload JUnit XML test reports
         if: always()
