@@ -1,4 +1,4 @@
-#include "cmath/complex.hpp"
+#include "cmath/complex.hxx"
 
 #include <cmath>
 #include <cstdlib>
@@ -52,6 +52,48 @@ int main() {
             "infinity classification");
     require(cmathx::is_nan({0.0, nan}), "NaN classification");
     require(cmathx::is_finite({1.0, -2.0}), "finite classification");
+
+    const double pi = std::acos(-1.0);
+    const auto acos_upper = cmathx::acos({2.0, 0.0});
+    const auto acos_lower = cmathx::acos({2.0, -0.0});
+    require(acos_upper.real == 0.0 && near(acos_upper.imag, -std::acosh(2.0)),
+            "acos real-axis upper branch");
+    require(acos_lower.real == 0.0 && near(acos_lower.imag, std::acosh(2.0)),
+            "acos real-axis lower branch");
+    const auto acos_negative = cmathx::acos({-2.0, 0.0});
+    require(near(acos_negative.real, pi) && near(acos_negative.imag, -std::acosh(2.0)),
+            "acos negative real-axis branch");
+
+    const auto tan_invalid = cmathx::tan({inf, 0.0});
+    require(std::isnan(tan_invalid.real) && std::isnan(tan_invalid.imag),
+            "tan infinite real-axis input");
+    const auto tanh_invalid = cmathx::tanh({0.0, inf});
+    require(std::isnan(tanh_invalid.real) && std::isnan(tanh_invalid.imag),
+            "tanh infinite imaginary-axis input");
+
+    const auto sin_inf_real = cmathx::sin({inf, 0.0});
+    require(std::isnan(sin_inf_real.real) && sin_inf_real.imag == 0.0,
+            "sin infinite real input preserves zero component");
+    const auto sin_inf_imag = cmathx::sin({0.0, inf});
+    require(sin_inf_imag.real == 0.0 && std::isinf(sin_inf_imag.imag),
+            "sin infinite imaginary input");
+    const auto cos_inf_real = cmathx::cos({inf, -0.0});
+    require(std::isnan(cos_inf_real.real) && cos_inf_real.imag == 0.0,
+            "cos infinite real input preserves zero component");
+    const auto sinh_inf_real = cmathx::sinh({-inf, -0.0});
+    require(std::isinf(sinh_inf_real.real) && std::signbit(sinh_inf_real.real) &&
+                sinh_inf_real.imag == 0.0 && std::signbit(sinh_inf_real.imag),
+            "sinh preserves signed zeros for infinite real input");
+    const auto cosh_inf_real = cmathx::cosh({-inf, 0.0});
+    require(std::isinf(cosh_inf_real.real) && cosh_inf_real.real > 0.0 &&
+                cosh_inf_real.imag == 0.0 && std::signbit(cosh_inf_real.imag),
+            "cosh preserves signed zero for negative infinite real input");
+    const auto tan_inf_imag = cmathx::tan({1.4, inf});
+    require(tan_inf_imag.real == 0.0 && tan_inf_imag.imag == 1.0,
+            "tan infinite imaginary input");
+    const auto tanh_inf_real = cmathx::tanh({-inf, 2.1});
+    require(tanh_inf_real.real == -1.0 && tanh_inf_real.imag == 0.0,
+            "tanh infinite real input");
 
     const auto zero_conjugate = cmathx::conjugate({2.0, 0.0});
     require(std::signbit(zero_conjugate.imag), "conjugate flips imaginary zero sign");

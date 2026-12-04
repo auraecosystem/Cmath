@@ -1,4 +1,4 @@
-#include "cmath/complex.hpp"
+#include "cmath/complex.hxx"
 
 #include <algorithm>
 #include <cmath>
@@ -33,12 +33,13 @@ double parse_number(const std::string& token) {
     if (end == token.c_str() || end != token.c_str() + token.size()) {
         throw std::runtime_error("invalid numeric token: " + token);
     }
-    if (errno == ERANGE) {
-        if (std::isinf(value)) {
-            throw std::out_of_range("numeric token overflows binary64: " + token);
-        }
-        // ERANGE may also report a representable subnormal result or a value
-        // rounded to signed zero. Both are valid binary64 conversions.
+    if (errno == ERANGE && std::isinf(value)) {
+        // Reject finite decimal overflow (for example, 1e309). Explicit
+        // infinity tokens are accepted by strtod without ERANGE.
+        throw std::runtime_error("numeric overflow: " + token);
+    }
+    if (errno == ERANGE && value == 0.0) {
+        // A value below the representable range rounds to signed zero.
         return value;
     }
     return value;
@@ -147,7 +148,7 @@ bool matches(const TestCase& test, cmathx::Complex actual) {
 
 int main(int argc, char** argv) {
     if (argc != 2) {
-        std::cerr << "Usage: cmath_conformance_runner <reference-file.mth>\n";
+        std::cerr << "Usage: cmath_conformance_runner <reference-file.math>\n";
         return EXIT_FAILURE;
     }
 
@@ -187,7 +188,7 @@ int main(int argc, char** argv) {
             } else {
                 ++failed;
                 ++failures[test.function];
-                if (failed <= 30) {
+                {
                     std::cerr << std::setprecision(17)
                               << "FAIL " << test.id << " (" << test.function << ")"
                               << " input=(" << test.input.real << ", " << test.input.imag << ")"
