@@ -13,7 +13,7 @@ endif
 
 WRAP_SRC := c/libm_complex_wrap.c
 WRAP_LIB := build/libm_complex_wrap.$(SHARED_EXT)
-TESTFILE ?= data/cmath_testcases.txt
+TESTFILE ?= cmath/tests/conformance/cmath_reference.math
 REPORT_DIR := build/reports
 JUNIT_REPORT := $(REPORT_DIR)/junit-cmath.xml
 
