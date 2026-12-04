@@ -26,8 +26,18 @@ endif()
 
 if(CMATH_BUILD_TESTS)
     enable_testing()
+
     add_executable(cmath_binary64_tests tests/test_binary64.cpp)
     target_link_libraries(cmath_binary64_tests PRIVATE CMath::binary64)
     target_compile_features(cmath_binary64_tests PRIVATE cxx_std_20)
     add_test(NAME cmath_binary64_tests COMMAND cmath_binary64_tests)
+
+    add_executable(cmath_conformance_runner tests/conformance_runner.cpp)
+    target_link_libraries(cmath_conformance_runner PRIVATE CMath::binary64)
+    target_compile_features(cmath_conformance_runner PRIVATE cxx_std_20)
+    add_test(
+        NAME cmath_reference_conformance
+        COMMAND cmath_conformance_runner
+                ${CMAKE_CURRENT_SOURCE_DIR}/cmath/tests/conformance/cmath_reference.mth
+    )
 endif()
