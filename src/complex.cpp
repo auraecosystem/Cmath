@@ -50,6 +50,48 @@ Complex polar(Complex value) noexcept {
 }
 
 Complex rect(double radius, double angle) noexcept {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+
+    if (std::isinf(angle)) {
+        if (radius == 0.0) {
+            return {std::copysign(0.0, radius), std::copysign(0.0, radius)};
+        }
+        if (std::isinf(radius)) {
+            return {std::copysign(std::numeric_limits<double>::infinity(), radius), nan};
+        }
+        return {nan, nan};
+    }
+
+    if (std::isnan(angle)) {
+        if (radius == 0.0) {
+            return {std::copysign(0.0, radius), std::copysign(0.0, radius)};
+        }
+        if (std::isinf(radius)) {
+            return {std::copysign(std::numeric_limits<double>::infinity(), radius), nan};
+        }
+        return {nan, nan};
+    }
+
+    if (std::isnan(radius)) {
+        if (angle == 0.0) {
+            return {nan, std::copysign(0.0, angle)};
+        }
+        return {nan, nan};
+    }
+
+    const double cosine = std::cos(angle);
+    const double sine = std::sin(angle);
+    if (std::isinf(radius)) {
+        const double infinity = std::numeric_limits<double>::infinity();
+        const auto scaled_infinity = [infinity, radius](double factor) {
+            if (factor == 0.0) {
+                return std::copysign(0.0, std::signbit(radius) != std::signbit(factor) ? -1.0 : 1.0);
+            }
+            return std::copysign(infinity, std::signbit(radius) != std::signbit(factor) ? -1.0 : 1.0);
+        };
+        return {scaled_infinity(cosine), scaled_infinity(sine)};
+    }
+
     const auto result = std::polar(std::abs(radius), angle);
     const double sign = std::signbit(radius) ? -1.0 : 1.0;
     return {result.real() * sign, result.imag() * sign};
