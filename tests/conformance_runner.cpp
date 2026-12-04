@@ -188,7 +188,7 @@ int main(int argc, char** argv) {
             } else {
                 ++failed;
                 ++failures[test.function];
-                if (failed <= 30) {
+                {
                     std::cerr << std::setprecision(17)
                               << "FAIL " << test.id << " (" << test.function << ")"
                               << " input=(" << test.input.real << ", " << test.input.imag << ")"
