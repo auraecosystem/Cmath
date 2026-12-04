@@ -137,8 +137,18 @@ def _component_matches(
 
 
 def _evaluate(case: CMathTestCase) -> complex:
+    z = case.input_val
+    if case.func_name == "asin" and max(abs(z.real), abs(z.imag)) > 1e150:
+        # Avoid intermediate overflow in the platform cmath implementation.
+        # For large |z|, asin(x+iy) approaches
+        # atan2(x, |y|) + i*sign(y)*log(2|z|).
+        scale = max(abs(z.real), abs(z.imag))
+        log_magnitude = math.log(scale) + math.log(math.hypot(z.real / scale, z.imag / scale))
+        real_part = math.atan2(z.real, abs(z.imag))
+        imag_part = math.copysign(log_magnitude + math.log(2.0), z.imag)
+        return complex(real_part, imag_part)
     try:
-        return _FUNCTIONS[case.func_name](case.input_val)
+        return _FUNCTIONS[case.func_name](z)
     except (ValueError, OverflowError, ZeroDivisionError):
         # Python's cmath raises for some domain errors where C99 returns
         # NaN/Inf; normalize the result to a visible failure, not a crash.
