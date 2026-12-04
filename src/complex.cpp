@@ -181,9 +181,17 @@ Complex cos(Complex value) noexcept {
 }
 Complex tan(Complex value) noexcept {
     const double nan = std::numeric_limits<double>::quiet_NaN();
-    // C99 Annex G / CPython-compatible invalid cases: a non-finite real
-    // component on the real axis does not produce a finite imaginary zero.
+    const double inf = std::numeric_limits<double>::infinity();
     if (value.imag == 0.0 && !std::isfinite(value.real)) return {nan, nan};
+    if (std::isinf(value.imag)) {
+        const double real_zero = std::isfinite(value.real)
+            ? std::copysign(0.0, std::sin(2.0 * value.real)) : 0.0;
+        return {real_zero, std::copysign(1.0, value.imag)};
+    }
+    if (std::isnan(value.imag)) {
+        if (value.real == 0.0) return {value.real, nan};
+        return {nan, nan};
+    }
     return from_std(std::tan(to_std(value)));
 }
 Complex sinh(Complex value) noexcept {
@@ -208,7 +216,7 @@ Complex sinh(Complex value) noexcept {
     }
     if (std::isinf(x)) {
         const double inf = std::numeric_limits<double>::infinity();
-        return {std::copysign(inf, x), std::copysign(inf, std::cos(y) * x)};
+        return {std::copysign(inf, x * std::cos(y)), std::copysign(inf, std::sin(y))};
     }
     if (std::isnan(x)) return {nan, nan};
     return from_std(std::sinh(to_std(value)));
@@ -243,9 +251,18 @@ Complex cosh(Complex value) noexcept {
 }
 Complex tanh(Complex value) noexcept {
     const double nan = std::numeric_limits<double>::quiet_NaN();
-    // Avoid platform-dependent preservation of a zero component when the
-    // orthogonal component is non-finite.
     if (value.real == 0.0 && !std::isfinite(value.imag)) return {nan, nan};
+    if (std::isinf(value.real)) {
+        const double imag_zero = std::isfinite(value.imag)
+            ? std::copysign(0.0, std::sin(2.0 * value.imag)) : 0.0;
+        return {std::copysign(1.0, value.real), imag_zero};
+    }
+    if (std::isnan(value.real) && value.imag == 0.0) {
+        return {nan, value.imag};
+    }
+    if (std::isnan(value.real) || std::isinf(value.imag) || std::isnan(value.imag)) {
+        return {nan, nan};
+    }
     return from_std(std::tanh(to_std(value)));
 }
 Complex asin(Complex value) noexcept { return from_std(std::asin(to_std(value))); }
