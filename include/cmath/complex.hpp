@@ -2,7 +2,6 @@
 
 #include <cmath>
 #include <complex>
-#include <limits>
 
 namespace cmathx {
 
@@ -29,6 +28,10 @@ enum class Classification {
 [[nodiscard]] double magnitude(Complex value) noexcept;
 [[nodiscard]] double argument(Complex value) noexcept;
 
+// Polar returns {magnitude, argument}; rect converts {radius, angle} to Cartesian form.
+[[nodiscard]] Complex polar(Complex value) noexcept;
+[[nodiscard]] Complex rect(double radius, double angle) noexcept;
+
 [[nodiscard]] Complex operator+(Complex lhs, Complex rhs) noexcept;
 [[nodiscard]] Complex operator-(Complex lhs, Complex rhs) noexcept;
 [[nodiscard]] Complex operator*(Complex lhs, Complex rhs) noexcept;
@@ -37,6 +40,7 @@ enum class Classification {
 
 [[nodiscard]] Complex exp(Complex value) noexcept;
 [[nodiscard]] Complex log(Complex value) noexcept;
+[[nodiscard]] Complex log10(Complex value) noexcept;
 [[nodiscard]] Complex sqrt(Complex value) noexcept;
 [[nodiscard]] Complex sin(Complex value) noexcept;
 [[nodiscard]] Complex cos(Complex value) noexcept;
