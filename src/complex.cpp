@@ -1,5 +1,7 @@
 #include "cmath/complex.hxx"
 
+#include <limits>
+
 namespace cmathx {
 namespace {
 
@@ -126,15 +128,41 @@ Complex log10(Complex value) noexcept { return from_std(std::log10(to_std(value)
 Complex sqrt(Complex value) noexcept { return from_std(std::sqrt(to_std(value))); }
 Complex sin(Complex value) noexcept { return from_std(std::sin(to_std(value))); }
 Complex cos(Complex value) noexcept { return from_std(std::cos(to_std(value))); }
-Complex tan(Complex value) noexcept { return from_std(std::tan(to_std(value))); }
+Complex tan(Complex value) noexcept {
+    // C99 Annex G: tan(±Inf + i±0) and tan(NaN + i±0) are NaN in both parts.
+    if (!std::isfinite(value.real) && value.imag == 0.0) {
+        const double nan = std::numeric_limits<double>::quiet_NaN();
+        return {nan, nan};
+    }
+    return from_std(std::tan(to_std(value)));
+}
 Complex sinh(Complex value) noexcept { return from_std(std::sinh(to_std(value))); }
 Complex cosh(Complex value) noexcept { return from_std(std::cosh(to_std(value))); }
-Complex tanh(Complex value) noexcept { return from_std(std::tanh(to_std(value))); }
+Complex tanh(Complex value) noexcept {
+    // C99 Annex G: tanh(±0 + i*NaN/Inf) is NaN in both parts.
+    if (value.real == 0.0 && !std::isfinite(value.imag)) {
+        const double nan = std::numeric_limits<double>::quiet_NaN();
+        return {nan, nan};
+    }
+    return from_std(std::tanh(to_std(value)));
+}
 Complex asin(Complex value) noexcept { return from_std(std::asin(to_std(value))); }
 Complex acos(Complex value) noexcept { return from_std(std::acos(to_std(value))); }
 Complex atan(Complex value) noexcept { return from_std(std::atan(to_std(value))); }
 Complex asinh(Complex value) noexcept { return from_std(std::asinh(to_std(value))); }
-Complex acosh(Complex value) noexcept { return from_std(std::acosh(to_std(value))); }
+Complex acosh(Complex value) noexcept {
+    // Preserve C99 Annex G special-value results across standard libraries.
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double infinity = std::numeric_limits<double>::infinity();
+    if (std::isnan(value.imag)) {
+        if (std::isinf(value.real)) return {infinity, nan};
+        if (std::isfinite(value.real)) return {nan, nan};
+    }
+    if (std::isnan(value.real) && std::isinf(value.imag)) {
+        return {infinity, nan};
+    }
+    return from_std(std::acosh(to_std(value)));
+}
 Complex atanh(Complex value) noexcept { return from_std(std::atanh(to_std(value))); }
 
 } // namespace cmathx
