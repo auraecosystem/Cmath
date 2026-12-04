@@ -167,7 +167,7 @@ Complex cos(Complex value) noexcept {
     }
     if (std::isinf(y)) {
         if (std::isfinite(x)) {
-            if (x == 0.0) return {inf, std::copysign(0.0, -std::sin(x) * y)};
+            if (x == 0.0) return {inf, 0.0};
             return {std::copysign(inf, std::cos(x)),
                     std::copysign(inf, -std::sin(x) * y)};
         }
@@ -229,7 +229,10 @@ Complex cosh(Complex value) noexcept {
     const double y = value.imag;
 
     if (y == 0.0) {
-        if (std::isfinite(x)) return {std::cosh(x), std::copysign(0.0, std::sinh(x) * y)};
+        if (std::isfinite(x)) {
+            const bool negative_zero = std::signbit(x) != std::signbit(y);
+            return {std::cosh(x), std::copysign(0.0, negative_zero ? -1.0 : 1.0)};
+        }
         if (std::isinf(x)) {
             const bool negative_zero = std::signbit(x) != std::signbit(y);
             return {inf, std::copysign(0.0, negative_zero ? -1.0 : 1.0)};
