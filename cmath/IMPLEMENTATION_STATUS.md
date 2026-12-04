@@ -2,7 +2,7 @@
 
 Author: Seriki walter Yakub
 
-## Initial executable backend
+## Executable binary64 backend
 
 - Language: C++20.
 - Build system: CMake 3.20 or newer.
@@ -10,23 +10,23 @@ Author: Seriki walter Yakub
 - Public C++ namespace: `cmathx`.
 - CMake target: `CMath::binary64`.
 
-## Implemented in this branch
+## Implemented
 
-- Complex value type with real and imaginary binary64 components.
-- Component classification and finite/NaN checks.
-- Addition, subtraction, multiplication, division, and unary negation.
-- Conjugate, magnitude, and argument.
-- Complex exponential, logarithm, square root, trigonometric, hyperbolic, and inverse functions through the standard library complex implementation.
-- Initial smoke tests for arithmetic, magnitude, argument, signed-zero branch selection, and special-value classification.
+- Complex value type, classification, finite/NaN checks, and signed-zero-aware conjugation.
+- Addition, subtraction, multiplication, division, magnitude, and argument.
+- Complex exponential, logarithm, base-10 logarithm, square root, trigonometric, hyperbolic, and inverse functions through `std::complex<double>`.
+- Polar and rectangular conversion entry points.
+- Smoke tests and a parser/runner for the 2,097-record `.mth` reference corpus.
+- Parser validates record structure, numeric tokens, supported function names at dispatch, and the five corpus flags.
+- Comparison checks NaN/infinity classes, signed zero unless its sign is explicitly ignored, and a four-ULP finite tolerance.
 
-## Explicit limitations
+## Conformance-runner boundaries
 
-- This is a first implementation slice, not a complete numerical library release.
-- Elementary functions delegate to the platform C++ standard library `std::complex<double>`; results and edge-case behavior can vary by standard library and platform.
-- The 2,097-record reference corpus is preserved in `cmath/tests/conformance/cmath_reference.mth`, but a corpus parser/runner and full conformance execution are not implemented yet.
-- Extended and multiprecision backends are specification-only.
-- No correctly-rounded guarantee is made.
-- The smoke test source has been committed, but must be compiled and executed in a C++20/CMake environment before claiming a passing build.
+- Corpus flags `invalid`, `overflow`, and `divide-by-zero` are parsed and retained but floating-point exception flags are not yet asserted.
+- The current tolerance is a practical regression threshold, not proof of correctly-rounded behavior.
+- The `rect` adapter currently uses the standard library polar conversion; C99 Annex G edge cases may differ and will be reported by the corpus run.
+- Elementary functions delegate to platform `std::complex<double>`; cross-platform numerical results can vary.
+- Extended and multiprecision backends remain specification-only.
 
 ## Build and test
 
