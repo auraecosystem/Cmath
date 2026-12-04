@@ -45,6 +45,16 @@ double argument(Complex value) noexcept {
     return std::atan2(value.imag, value.real);
 }
 
+Complex polar(Complex value) noexcept {
+    return {magnitude(value), argument(value)};
+}
+
+Complex rect(double radius, double angle) noexcept {
+    const auto result = std::polar(std::abs(radius), angle);
+    const double sign = std::signbit(radius) ? -1.0 : 1.0;
+    return {result.real() * sign, result.imag() * sign};
+}
+
 Complex operator+(Complex lhs, Complex rhs) noexcept {
     return {lhs.real + rhs.real, lhs.imag + rhs.imag};
 }
@@ -70,6 +80,7 @@ Complex operator-(Complex value) noexcept {
 
 Complex exp(Complex value) noexcept { return from_std(std::exp(to_std(value))); }
 Complex log(Complex value) noexcept { return from_std(std::log(to_std(value))); }
+Complex log10(Complex value) noexcept { return from_std(std::log10(to_std(value))); }
 Complex sqrt(Complex value) noexcept { return from_std(std::sqrt(to_std(value))); }
 Complex sin(Complex value) noexcept { return from_std(std::sin(to_std(value))); }
 Complex cos(Complex value) noexcept { return from_std(std::cos(to_std(value))); }
