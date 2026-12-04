@@ -3,61 +3,61 @@
 #include <string.h>
 
 static void wrap_cacos(double in_re, double in_im, double *out_re, double *out_im) {
-    double complex res = cacos(in_re + in_im * I);
+    double complex res = cacos(CMPLX(in_re, in_im));
     *out_re = creal(res);
     *out_im = cimag(res);
 }
 
 static void wrap_cacosh(double in_re, double in_im, double *out_re, double *out_im) {
-    double complex res = cacosh(in_re + in_im * I);
+    double complex res = cacosh(CMPLX(in_re, in_im));
     *out_re = creal(res);
     *out_im = cimag(res);
 }
 
 static void wrap_casin(double in_re, double in_im, double *out_re, double *out_im) {
-    double complex res = casin(in_re + in_im * I);
+    double complex res = casin(CMPLX(in_re, in_im));
     *out_re = creal(res);
     *out_im = cimag(res);
 }
 
 static void wrap_casinh(double in_re, double in_im, double *out_re, double *out_im) {
-    double complex res = casinh(in_re + in_im * I);
+    double complex res = casinh(CMPLX(in_re, in_im));
     *out_re = creal(res);
     *out_im = cimag(res);
 }
 
 static void wrap_catan(double in_re, double in_im, double *out_re, double *out_im) {
-    double complex res = catan(in_re + in_im * I);
+    double complex res = catan(CMPLX(in_re, in_im));
     *out_re = creal(res);
     *out_im = cimag(res);
 }
 
 static void wrap_catanh(double in_re, double in_im, double *out_re, double *out_im) {
-    double complex res = catanh(in_re + in_im * I);
+    double complex res = catanh(CMPLX(in_re, in_im));
     *out_re = creal(res);
     *out_im = cimag(res);
 }
 
 static void wrap_ccos(double in_re, double in_im, double *out_re, double *out_im) {
-    double complex res = ccos(in_re + in_im * I);
+    double complex res = ccos(CMPLX(in_re, in_im));
     *out_re = creal(res);
     *out_im = cimag(res);
 }
 
 static void wrap_ccosh(double in_re, double in_im, double *out_re, double *out_im) {
-    double complex res = ccosh(in_re + in_im * I);
+    double complex res = ccosh(CMPLX(in_re, in_im));
     *out_re = creal(res);
     *out_im = cimag(res);
 }
 
 static void wrap_csin(double in_re, double in_im, double *out_re, double *out_im) {
-    double complex res = csin(in_re + in_im * I);
+    double complex res = csin(CMPLX(in_re, in_im));
     *out_re = creal(res);
     *out_im = cimag(res);
 }
 
 static void wrap_csinh(double in_re, double in_im, double *out_re, double *out_im) {
-    double complex res = csinh(in_re + in_im * I);
+    double complex res = csinh(CMPLX(in_re, in_im));
     *out_re = creal(res);
     *out_im = cimag(res);
 }
