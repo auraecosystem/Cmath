@@ -1,0 +1,59 @@
+name: Cmath Test Suite
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  test-cmath:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.12"]
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+
+      - name: Build C99 complex libm wrapper (.so / .dylib)
+        run: make build
+
+      - name: Run pytest suite
+        run: |
+          mkdir -p build/reports
+          PYTHONPATH=src:tests pytest -v tests --junitxml=build/reports/junit-pytest-${{ runner.os }}.xml
+
+      - name: Run CLI runner with C99 library and fenv checks
+        if: hashFiles('data/cmath_testcases.txt') != ''
+        run: |
+          mkdir -p build/reports
+          python3 src/cmath_runner_cli.py data/cmath_testcases.txt \
+            --lib build/libm_complex_wrap.* \
+            --check-flags \
+            --max-ulp 2 \
+            --subnormal-max-ulp 4 \
+            --format junit \
+            --output build/reports/junit-cmath-${{ runner.os }}.xml
+
+      - name: Upload JUnit XML test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cmath-junit-reports-${{ runner.os }}
+          path: build/reports/*.xml
+          if-no-files-found: ignore
