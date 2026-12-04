@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <cerrno>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -24,10 +25,17 @@ struct TestCase {
 };
 
 double parse_number(const std::string& token) {
-    std::size_t consumed = 0;
-    const double value = std::stod(token, &consumed);
-    if (consumed != token.size()) {
+    // strtod preserves representable subnormals even when ERANGE is set
+    // because the decimal input underflows during conversion.
+    errno = 0;
+    char* end = nullptr;
+    const double value = std::strtod(token.c_str(), &end);
+    if (end == token.c_str() || end != token.c_str() + token.size()) {
         throw std::runtime_error("invalid numeric token: " + token);
+    }
+    if (errno == ERANGE && value == 0.0) {
+        // A value below the representable range rounds to signed zero.
+        return value;
     }
     return value;
 }
@@ -97,8 +105,14 @@ cmathx::Complex evaluate(const TestCase& test) {
 }
 
 double ulp(double value) {
-    const double toward = std::nextafter(value, std::numeric_limits<double>::infinity());
-    const double distance = std::abs(toward - value);
+    const double toward_positive = std::nextafter(
+        value, std::numeric_limits<double>::infinity());
+    if (std::isinf(toward_positive)) {
+        // At DBL_MAX, use the spacing to the previous representable value.
+        return std::abs(value - std::nextafter(
+            value, -std::numeric_limits<double>::infinity()));
+    }
+    const double distance = std::abs(toward_positive - value);
     return distance == 0.0 ? std::numeric_limits<double>::denorm_min() : distance;
 }
 
