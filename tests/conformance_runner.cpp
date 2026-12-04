@@ -1,4 +1,4 @@
-#include "cmath/complex.hpp"
+#include "cmath/complex.hxx"
 
 #include <algorithm>
 #include <cmath>
@@ -32,6 +32,11 @@ double parse_number(const std::string& token) {
     const double value = std::strtod(token.c_str(), &end);
     if (end == token.c_str() || end != token.c_str() + token.size()) {
         throw std::runtime_error("invalid numeric token: " + token);
+    }
+    if (errno == ERANGE && std::isinf(value)) {
+        // Reject finite decimal overflow (for example, 1e309). Explicit
+        // infinity tokens are accepted by strtod without ERANGE.
+        throw std::runtime_error("numeric overflow: " + token);
     }
     if (errno == ERANGE && value == 0.0) {
         // A value below the representable range rounds to signed zero.
@@ -143,7 +148,7 @@ bool matches(const TestCase& test, cmathx::Complex actual) {
 
 int main(int argc, char** argv) {
     if (argc != 2) {
-        std::cerr << "Usage: cmath_conformance_runner <reference-file.mth>\n";
+        std::cerr << "Usage: cmath_conformance_runner <reference-file.math>\n";
         return EXIT_FAILURE;
     }
 
