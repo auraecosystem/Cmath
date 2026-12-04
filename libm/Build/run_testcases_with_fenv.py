@@ -87,7 +87,7 @@ def run_testcases_with_fenv(cases: Iterable[CMathTestCase], *,
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("testfile", nargs="?", type=Path, default=ROOT / "data/cmath_testcases.txt")
+    parser.add_argument("testfile", nargs="?", type=Path, default=ROOT / "cmath/tests/conformance/cmath_reference.math")
     parser.add_argument("--lib", type=Path, default=ROOT / "build/libm_complex_wrap.so")
     parser.add_argument("--funcs", help="comma-separated C99 functions")
     parser.add_argument("--max-ulp", default="2")
