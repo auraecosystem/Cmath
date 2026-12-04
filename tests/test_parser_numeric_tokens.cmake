@@ -15,7 +15,7 @@ function(run_parser_case name contents expected_error)
     )
 
     if(expected_error)
-        if(result EQUAL 0 OR NOT error MATCHES "numeric token overflows binary64")
+        if(result EQUAL 0 OR NOT error MATCHES "numeric overflow")
             message(FATAL_ERROR
                 "${name}: expected decimal-overflow rejection; result=${result}; stderr=${error}")
         endif()
