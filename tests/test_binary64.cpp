@@ -95,6 +95,48 @@ int main() {
     require(tanh_inf_real.real == -1.0 && tanh_inf_real.imag == 0.0,
             "tanh infinite real input");
 
+    const auto asin_zero_nan = cmathx::asin({0.0, nan});
+    require(asin_zero_nan.real == 0.0 && std::isnan(asin_zero_nan.imag),
+            "asin preserves zero real component with NaN imaginary input");
+    const auto asin_inf_nan = cmathx::asin({inf, nan});
+    require(std::isnan(asin_inf_nan.real) && std::isinf(asin_inf_nan.imag),
+            "asin infinite real and NaN imaginary input");
+
+    const auto acos_zero_nan = cmathx::acos({0.0, nan});
+    require(near(acos_zero_nan.real, pi / 2.0) && std::isnan(acos_zero_nan.imag),
+            "acos zero real and NaN imaginary input");
+    const auto acos_inf_nan = cmathx::acos({inf, nan});
+    require(std::isnan(acos_inf_nan.real) && std::isinf(acos_inf_nan.imag),
+            "acos infinite real and NaN imaginary input");
+    const auto acos_nan_inf = cmathx::acos({nan, inf});
+    require(std::isnan(acos_nan_inf.real) && std::isinf(acos_nan_inf.imag) &&
+                std::signbit(acos_nan_inf.imag),
+            "acos NaN real and positive infinite imaginary input");
+
+    const auto atan_nan_zero = cmathx::atan({nan, 0.0});
+    require(std::isnan(atan_nan_zero.real) && atan_nan_zero.imag == 0.0,
+            "atan preserves zero imaginary component with NaN real input");
+    const auto atan_inf_nan = cmathx::atan({inf, nan});
+    require(near(atan_inf_nan.real, pi / 2.0) && atan_inf_nan.imag == 0.0,
+            "atan infinite real and NaN imaginary input");
+
+    const auto asinh_inf_nan = cmathx::asinh({inf, nan});
+    require(std::isinf(asinh_inf_nan.real) && std::isnan(asinh_inf_nan.imag),
+            "asinh infinite real and NaN imaginary input");
+    const auto asinh_nan_zero = cmathx::asinh({nan, 0.0});
+    require(std::isnan(asinh_nan_zero.real) && asinh_nan_zero.imag == 0.0,
+            "asinh preserves zero imaginary component with NaN real input");
+
+    const auto atanh_zero_nan = cmathx::atanh({0.0, nan});
+    require(atanh_zero_nan.real == 0.0 && std::isnan(atanh_zero_nan.imag),
+            "atanh preserves zero real component with NaN imaginary input");
+    const auto atanh_inf_nan = cmathx::atanh({inf, nan});
+    require(atanh_inf_nan.real == 0.0 && std::isnan(atanh_inf_nan.imag),
+            "atanh infinite real and NaN imaginary input");
+    const auto atanh_nan_inf = cmathx::atanh({nan, inf});
+    require(atanh_nan_inf.real == 0.0 && near(atanh_nan_inf.imag, pi / 2.0),
+            "atanh NaN real and infinite imaginary input");
+
     const auto zero_conjugate = cmathx::conjugate({2.0, 0.0});
     require(std::signbit(zero_conjugate.imag), "conjugate flips imaginary zero sign");
 

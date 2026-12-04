@@ -274,26 +274,105 @@ Complex tanh(Complex value) noexcept {
     }
     return from_std(std::tanh(to_std(value)));
 }
-Complex asin(Complex value) noexcept { return from_std(std::asin(to_std(value))); }
+Complex asin(Complex value) noexcept {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double inf = std::numeric_limits<double>::infinity();
+    const double half_pi = std::acos(-1.0) / 2.0;
+    const double quarter_pi = std::acos(-1.0) / 4.0;
+    const double x = value.real;
+    const double y = value.imag;
+
+    if (std::isinf(x) && std::isinf(y)) {
+        return {std::copysign(quarter_pi, x), std::copysign(inf, y)};
+    }
+    if (std::isinf(x)) {
+        if (std::isnan(y)) return {nan, inf};
+        return {std::copysign(half_pi, x), std::copysign(inf, y)};
+    }
+    if (std::isinf(y)) {
+        if (std::isnan(x)) return {nan, std::copysign(inf, y)};
+        return {std::copysign(0.0, x), std::copysign(inf, y)};
+    }
+    if (std::isnan(y) && x == 0.0) return {x, nan};
+    if (std::isnan(x) || std::isnan(y)) return {nan, nan};
+    return from_std(std::asin(to_std(value)));
+}
 Complex acos(Complex value) noexcept {
     // On the real axis the branch side is encoded by the sign of imaginary
     // zero. Handle it directly to preserve that sign and avoid libstdc++ /
     // libc++ discrepancies around the real branch cut and large magnitudes.
-    if (value.imag == 0.0 && std::isfinite(value.real)) {
-        const double x = value.real;
-        const double pi = std::acos(-1.0);
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double inf = std::numeric_limits<double>::infinity();
+    const double pi = std::acos(-1.0);
+    const double x = value.real;
+    const double y = value.imag;
+
+    if (y == 0.0 && std::isfinite(x)) {
         if (x >= -1.0 && x <= 1.0) {
-            return {std::acos(x), std::copysign(0.0, -value.imag)};
+            return {std::acos(x), std::copysign(0.0, -y)};
         }
         if (x > 1.0) {
-            return {0.0, std::copysign(std::acosh(x), -value.imag)};
+            return {0.0, std::copysign(std::acosh(x), -y)};
         }
-        return {pi, std::copysign(std::acosh(-x), -value.imag)};
+        return {pi, std::copysign(std::acosh(-x), -y)};
     }
+    if (std::isinf(x) && std::isinf(y)) {
+        const double angle = std::signbit(x) ? 3.0 * pi / 4.0 : pi / 4.0;
+        return {angle, std::copysign(inf, -y)};
+    }
+    if (std::isinf(x)) {
+        if (std::isnan(y)) return {nan, inf};
+        return {std::signbit(x) ? pi : 0.0, std::copysign(inf, -y)};
+    }
+    if (std::isinf(y)) {
+        if (std::isnan(x)) return {nan, std::copysign(inf, -y)};
+        return {pi / 2.0, std::copysign(inf, -y)};
+    }
+    if (std::isnan(y) && x == 0.0) return {pi / 2.0, nan};
+    if (std::isnan(x) || std::isnan(y)) return {nan, nan};
     return from_std(std::acos(to_std(value)));
 }
-Complex atan(Complex value) noexcept { return from_std(std::atan(to_std(value))); }
-Complex asinh(Complex value) noexcept { return from_std(std::asinh(to_std(value))); }
+Complex atan(Complex value) noexcept {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double half_pi = std::acos(-1.0) / 2.0;
+    const double x = value.real;
+    const double y = value.imag;
+
+    if (std::isinf(x)) {
+        return {std::copysign(half_pi, x), std::copysign(0.0, y)};
+    }
+    if (std::isinf(y)) {
+        if (std::isnan(x)) return {nan, std::copysign(0.0, y)};
+        return {std::copysign(half_pi, x), std::copysign(0.0, y)};
+    }
+    if (std::isnan(x) && y == 0.0) return {nan, y};
+    if (std::isnan(x) || std::isnan(y)) return {nan, nan};
+    return from_std(std::atan(to_std(value)));
+}
+Complex asinh(Complex value) noexcept {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double inf = std::numeric_limits<double>::infinity();
+    const double quarter_pi = std::acos(-1.0) / 4.0;
+    const double half_pi = std::acos(-1.0) / 2.0;
+    const double x = value.real;
+    const double y = value.imag;
+
+    if (std::isinf(x) && std::isinf(y)) {
+        return {x, std::copysign(quarter_pi, y)};
+    }
+    if (std::isinf(x)) {
+        if (std::isnan(y)) return {x, nan};
+        return {x, std::copysign(0.0, y)};
+    }
+    if (std::isinf(y)) {
+        if (std::isnan(x)) return {inf, nan};
+        return {std::copysign(inf, x), std::copysign(half_pi, y)};
+    }
+    if (std::isnan(x) && y == 0.0) return {nan, y};
+    if (std::isnan(x) && std::isnan(y)) return {nan, nan};
+    if (std::isnan(x) || std::isnan(y)) return {nan, nan};
+    return from_std(std::asinh(to_std(value)));
+}
 Complex acosh(Complex value) noexcept {
     // Preserve C99 Annex G special-value results across standard libraries.
     const double nan = std::numeric_limits<double>::quiet_NaN();
@@ -307,6 +386,23 @@ Complex acosh(Complex value) noexcept {
     }
     return from_std(std::acosh(to_std(value)));
 }
-Complex atanh(Complex value) noexcept { return from_std(std::atanh(to_std(value))); }
+Complex atanh(Complex value) noexcept {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double half_pi = std::acos(-1.0) / 2.0;
+    const double x = value.real;
+    const double y = value.imag;
+
+    if (std::isinf(x)) {
+        if (std::isnan(y)) return {std::copysign(0.0, x), nan};
+        return {std::copysign(0.0, x), std::copysign(half_pi, y)};
+    }
+    if (std::isinf(y)) {
+        if (std::isnan(x)) return {0.0, std::copysign(half_pi, y)};
+        return {std::copysign(0.0, x), std::copysign(half_pi, y)};
+    }
+    if (std::isnan(y) && x == 0.0) return {x, nan};
+    if (std::isnan(x) || std::isnan(y)) return {nan, nan};
+    return from_std(std::atanh(to_std(value)));
+}
 
 } // namespace cmathx
