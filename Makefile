@@ -40,14 +40,7 @@ run-cli:
 		--output $(JUNIT_REPORT)
 
 run-cli-lib: build
-	@mkdir -p $(REPORT_DIR)
-	python3 src/cmath_runner_cli.py $(TESTFILE) \
-		--lib $(WRAP_LIB) \
-		--check-flags \
-		--max-ulp 2 \
-		--subnormal-max-ulp 4 \
-		--format junit \
-		--output $(JUNIT_REPORT)
+	python3 libm/Build/run_testcases_with_fenv.py $(TESTFILE) --lib $(WRAP_LIB) --max-ulp 2 --subnormal-max-ulp 4
 
 clean:
 	rm -rf build .pytest_cache __pycache__ src/__pycache__ tests/__pycache__
