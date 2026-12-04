@@ -40,4 +40,12 @@ if(CMATH_BUILD_TESTS)
         COMMAND cmath_conformance_runner
                 ${CMAKE_CURRENT_SOURCE_DIR}/cmath/tests/conformance/cmath_reference.math
     )
+
+    add_test(
+        NAME cmath_parser_numeric_tokens
+        COMMAND ${CMAKE_COMMAND}
+                -DRUNNER=$<TARGET_FILE:cmath_conformance_runner>
+                -DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}
+                -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_parser_numeric_tokens.cmake
+    )
 endif()
