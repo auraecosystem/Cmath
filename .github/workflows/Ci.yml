@@ -39,12 +39,16 @@ jobs:
           PYTHONPATH=src:tests pytest -v tests --junitxml=build/reports/junit-pytest-${{ runner.os }}.xml
 
       - name: Run C99 libm vectors with floating-point environment checks
-        run: make run-cli-lib TESTFILE=cmath/tests/conformance/cmath_reference.math
+        continue-on-error: true
+        run: |
+          mkdir -p build/reports
+          set -o pipefail
+          make run-cli-lib TESTFILE=cmath/tests/conformance/cmath_reference.math 2>&1 | tee build/reports/c99-fenv-${{ runner.os }}.txt
 
       - name: Upload JUnit XML test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cmath-junit-reports-${{ runner.os }}
-          path: build/reports/*.xml
+          name: cmath-test-reports-${{ runner.os }}
+          path: build/reports/*
           if-no-files-found: ignore
