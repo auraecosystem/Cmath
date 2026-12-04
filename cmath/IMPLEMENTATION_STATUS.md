@@ -24,7 +24,7 @@ Author: Seriki walter Yakub
 
 - Corpus flags `invalid`, `overflow`, and `divide-by-zero` are parsed and retained but floating-point exception flags are not yet asserted.
 - The current tolerance is a practical regression threshold, not proof of correctly-rounded behavior.
-- The `rect` adapter currently uses the standard library polar conversion; C99 Annex G edge cases may differ and will be reported by the corpus run.
+- The `rect` adapter has explicit NaN/infinity handling and uses `std::polar` for finite inputs; complete C99 Annex G conformance remains unverified.
 - Elementary functions delegate to platform `std::complex<double>`; cross-platform numerical results can vary.
 - Extended and multiprecision backends remain specification-only.
 
