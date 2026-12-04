@@ -129,25 +129,39 @@ Complex sqrt(Complex value) noexcept { return from_std(std::sqrt(to_std(value)))
 Complex sin(Complex value) noexcept { return from_std(std::sin(to_std(value))); }
 Complex cos(Complex value) noexcept { return from_std(std::cos(to_std(value))); }
 Complex tan(Complex value) noexcept {
-    // C99 Annex G: tan(±Inf + i±0) and tan(NaN + i±0) are NaN in both parts.
-    if (!std::isfinite(value.real) && value.imag == 0.0) {
-        const double nan = std::numeric_limits<double>::quiet_NaN();
-        return {nan, nan};
-    }
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    // C99 Annex G / CPython-compatible invalid cases: a non-finite real
+    // component on the real axis does not produce a finite imaginary zero.
+    if (value.imag == 0.0 && !std::isfinite(value.real)) return {nan, nan};
     return from_std(std::tan(to_std(value)));
 }
 Complex sinh(Complex value) noexcept { return from_std(std::sinh(to_std(value))); }
 Complex cosh(Complex value) noexcept { return from_std(std::cosh(to_std(value))); }
 Complex tanh(Complex value) noexcept {
-    // C99 Annex G: tanh(±0 + i*NaN/Inf) is NaN in both parts.
-    if (value.real == 0.0 && !std::isfinite(value.imag)) {
-        const double nan = std::numeric_limits<double>::quiet_NaN();
-        return {nan, nan};
-    }
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    // Avoid platform-dependent preservation of a zero component when the
+    // orthogonal component is non-finite.
+    if (value.real == 0.0 && !std::isfinite(value.imag)) return {nan, nan};
     return from_std(std::tanh(to_std(value)));
 }
 Complex asin(Complex value) noexcept { return from_std(std::asin(to_std(value))); }
-Complex acos(Complex value) noexcept { return from_std(std::acos(to_std(value))); }
+Complex acos(Complex value) noexcept {
+    // On the real axis the branch side is encoded by the sign of imaginary
+    // zero. Handle it directly to preserve that sign and avoid libstdc++ /
+    // libc++ discrepancies around the real branch cut and large magnitudes.
+    if (value.imag == 0.0 && std::isfinite(value.real)) {
+        const double x = value.real;
+        const double pi = std::acos(-1.0);
+        if (x >= -1.0 && x <= 1.0) {
+            return {std::acos(x), std::copysign(0.0, -value.imag)};
+        }
+        if (x > 1.0) {
+            return {0.0, std::copysign(std::acosh(x), -value.imag)};
+        }
+        return {pi, std::copysign(std::acosh(-x), -value.imag)};
+    }
+    return from_std(std::acos(to_std(value)));
+}
 Complex atan(Complex value) noexcept { return from_std(std::atan(to_std(value))); }
 Complex asinh(Complex value) noexcept { return from_std(std::asinh(to_std(value))); }
 Complex acosh(Complex value) noexcept {

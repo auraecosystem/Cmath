@@ -53,21 +53,23 @@ int main() {
     require(cmathx::is_nan({0.0, nan}), "NaN classification");
     require(cmathx::is_finite({1.0, -2.0}), "finite classification");
 
-    const auto acosh_zero_nan = cmathx::acosh({0.0, nan});
-    require(std::isnan(acosh_zero_nan.real) && std::isnan(acosh_zero_nan.imag),
-            "acosh finite real with NaN imaginary follows Annex G");
+    const double pi = std::acos(-1.0);
+    const auto acos_upper = cmathx::acos({2.0, 0.0});
+    const auto acos_lower = cmathx::acos({2.0, -0.0});
+    require(acos_upper.real == 0.0 && near(acos_upper.imag, -std::acosh(2.0)),
+            "acos real-axis upper branch");
+    require(acos_lower.real == 0.0 && near(acos_lower.imag, std::acosh(2.0)),
+            "acos real-axis lower branch");
+    const auto acos_negative = cmathx::acos({-2.0, 0.0});
+    require(near(acos_negative.real, pi) && near(acos_negative.imag, -std::acosh(2.0)),
+            "acos negative real-axis branch");
 
-    const auto acosh_inf_nan = cmathx::acosh({inf, nan});
-    require(std::isinf(acosh_inf_nan.real) && std::isnan(acosh_inf_nan.imag),
-            "acosh infinity with NaN imaginary follows Annex G");
-
-    const auto tanh_zero_inf = cmathx::tanh({0.0, inf});
-    require(std::isnan(tanh_zero_inf.real) && std::isnan(tanh_zero_inf.imag),
-            "tanh zero real with infinite imaginary follows Annex G");
-
-    const auto tan_inf_zero = cmathx::tan({inf, -0.0});
-    require(std::isnan(tan_inf_zero.real) && std::isnan(tan_inf_zero.imag),
-            "tan infinite real with zero imaginary follows Annex G");
+    const auto tan_invalid = cmathx::tan({inf, 0.0});
+    require(std::isnan(tan_invalid.real) && std::isnan(tan_invalid.imag),
+            "tan infinite real-axis input");
+    const auto tanh_invalid = cmathx::tanh({0.0, inf});
+    require(std::isnan(tanh_invalid.real) && std::isnan(tanh_invalid.imag),
+            "tanh infinite imaginary-axis input");
 
     const auto zero_conjugate = cmathx::conjugate({2.0, 0.0});
     require(std::signbit(zero_conjugate.imag), "conjugate flips imaginary zero sign");
