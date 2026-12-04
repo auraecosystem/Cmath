@@ -33,8 +33,12 @@ double parse_number(const std::string& token) {
     if (end == token.c_str() || end != token.c_str() + token.size()) {
         throw std::runtime_error("invalid numeric token: " + token);
     }
-    if (errno == ERANGE && value == 0.0) {
-        // A value below the representable range rounds to signed zero.
+    if (errno == ERANGE) {
+        if (std::isinf(value)) {
+            throw std::out_of_range("numeric token overflows binary64: " + token);
+        }
+        // ERANGE may also report a representable subnormal result or a value
+        // rounded to signed zero. Both are valid binary64 conversions.
         return value;
     }
     return value;
