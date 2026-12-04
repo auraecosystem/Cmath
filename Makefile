@@ -1,6 +1,6 @@
 SHELL := /bin/sh
 CC ?= cc
-CFLAGS ?= -O2 -std=c99 -fPIC
+CFLAGS ?= -O2 -std=c11 -fPIC
 UNAME_S := $(shell uname -s)
 
 ifeq ($(UNAME_S),Darwin)
