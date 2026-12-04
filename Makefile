@@ -1,6 +1,6 @@
 SHELL := /bin/sh
 CC ?= cc
-CFLAGS ?= -O2 -std=c99 -fPIC
+CFLAGS ?= -O2 -std=c11 -fPIC
 UNAME_S := $(shell uname -s)
 
 ifeq ($(UNAME_S),Darwin)
@@ -13,7 +13,7 @@ endif
 
 WRAP_SRC := c/libm_complex_wrap.c
 WRAP_LIB := build/libm_complex_wrap.$(SHARED_EXT)
-TESTFILE ?= data/cmath_testcases.txt
+TESTFILE ?= cmath/tests/conformance/cmath_reference.math
 REPORT_DIR := build/reports
 JUNIT_REPORT := $(REPORT_DIR)/junit-cmath.xml
 
@@ -40,14 +40,7 @@ run-cli:
 		--output $(JUNIT_REPORT)
 
 run-cli-lib: build
-	@mkdir -p $(REPORT_DIR)
-	python3 src/cmath_runner_cli.py $(TESTFILE) \
-		--lib $(WRAP_LIB) \
-		--check-flags \
-		--max-ulp 2 \
-		--subnormal-max-ulp 4 \
-		--format junit \
-		--output $(JUNIT_REPORT)
+	python3 libm/Build/run_testcases_with_fenv.py $(TESTFILE) --lib $(WRAP_LIB) --max-ulp 2 --subnormal-max-ulp 4
 
 clean:
 	rm -rf build .pytest_cache __pycache__ src/__pycache__ tests/__pycache__
