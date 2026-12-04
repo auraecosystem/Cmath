@@ -1,4 +1,4 @@
-#include "cmath/complex.hpp"
+#include "cmath/complex.hxx"
 
 #include <algorithm>
 #include <cmath>
@@ -143,7 +143,7 @@ bool matches(const TestCase& test, cmathx::Complex actual) {
 
 int main(int argc, char** argv) {
     if (argc != 2) {
-        std::cerr << "Usage: cmath_conformance_runner <reference-file.mth>\n";
+        std::cerr << "Usage: cmath_conformance_runner <reference-file.math>\n";
         return EXIT_FAILURE;
     }
 
