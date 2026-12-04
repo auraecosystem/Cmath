@@ -343,7 +343,7 @@ Complex atan(Complex value) noexcept {
     }
     if (std::isinf(y)) {
         if (std::isnan(x)) return {nan, std::copysign(0.0, y)};
-        return {std::copysign(half_pi, y), std::copysign(0.0, y)};
+        return {std::copysign(half_pi, x), std::copysign(0.0, y)};
     }
     if (std::isnan(x) && y == 0.0) return {nan, y};
     if (std::isnan(x) || std::isnan(y)) return {nan, nan};
