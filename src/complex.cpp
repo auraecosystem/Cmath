@@ -1,0 +1,87 @@
+#include "cmath/complex.hpp"
+
+namespace cmathx {
+namespace {
+
+[[nodiscard]] std::complex<double> to_std(Complex value) noexcept {
+    return {value.real, value.imag};
+}
+
+[[nodiscard]] Complex from_std(std::complex<double> value) noexcept {
+    return {value.real(), value.imag()};
+}
+
+} // namespace
+
+Classification classify(Complex value) noexcept {
+    const bool real_nan = std::isnan(value.real);
+    const bool imag_nan = std::isnan(value.imag);
+    const bool real_inf = std::isinf(value.real);
+    const bool imag_inf = std::isinf(value.imag);
+
+    if (real_nan && imag_nan) return Classification::nan;
+    if (real_inf || imag_inf) return Classification::infinite;
+    if (real_nan || imag_nan) return Classification::mixed;
+    return Classification::finite;
+}
+
+bool is_finite(Complex value) noexcept {
+    return std::isfinite(value.real) && std::isfinite(value.imag);
+}
+
+bool is_nan(Complex value) noexcept {
+    return std::isnan(value.real) || std::isnan(value.imag);
+}
+
+Complex conjugate(Complex value) noexcept {
+    return {value.real, std::copysign(value.imag, -value.imag)};
+}
+
+double magnitude(Complex value) noexcept {
+    return std::hypot(value.real, value.imag);
+}
+
+double argument(Complex value) noexcept {
+    return std::atan2(value.imag, value.real);
+}
+
+Complex operator+(Complex lhs, Complex rhs) noexcept {
+    return {lhs.real + rhs.real, lhs.imag + rhs.imag};
+}
+
+Complex operator-(Complex lhs, Complex rhs) noexcept {
+    return {lhs.real - rhs.real, lhs.imag - rhs.imag};
+}
+
+Complex operator*(Complex lhs, Complex rhs) noexcept {
+    return {
+        std::fma(lhs.real, rhs.real, -lhs.imag * rhs.imag),
+        std::fma(lhs.real, rhs.imag, lhs.imag * rhs.real)
+    };
+}
+
+Complex operator/(Complex lhs, Complex rhs) noexcept {
+    return from_std(to_std(lhs) / to_std(rhs));
+}
+
+Complex operator-(Complex value) noexcept {
+    return {-value.real, -value.imag};
+}
+
+Complex exp(Complex value) noexcept { return from_std(std::exp(to_std(value))); }
+Complex log(Complex value) noexcept { return from_std(std::log(to_std(value))); }
+Complex sqrt(Complex value) noexcept { return from_std(std::sqrt(to_std(value))); }
+Complex sin(Complex value) noexcept { return from_std(std::sin(to_std(value))); }
+Complex cos(Complex value) noexcept { return from_std(std::cos(to_std(value))); }
+Complex tan(Complex value) noexcept { return from_std(std::tan(to_std(value))); }
+Complex sinh(Complex value) noexcept { return from_std(std::sinh(to_std(value))); }
+Complex cosh(Complex value) noexcept { return from_std(std::cosh(to_std(value))); }
+Complex tanh(Complex value) noexcept { return from_std(std::tanh(to_std(value))); }
+Complex asin(Complex value) noexcept { return from_std(std::asin(to_std(value))); }
+Complex acos(Complex value) noexcept { return from_std(std::acos(to_std(value))); }
+Complex atan(Complex value) noexcept { return from_std(std::atan(to_std(value))); }
+Complex asinh(Complex value) noexcept { return from_std(std::asinh(to_std(value))); }
+Complex acosh(Complex value) noexcept { return from_std(std::acosh(to_std(value))); }
+Complex atanh(Complex value) noexcept { return from_std(std::atanh(to_std(value))); }
+
+} // namespace cmathx
