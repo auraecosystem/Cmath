@@ -16,3 +16,6 @@ python cmath_runner_cli.py cmath_testcases.txt \
   --max-ulp 1 \
   --subnormal-max-ulp 4 \
   --fail-only
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure

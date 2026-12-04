@@ -68,4 +68,5 @@ if __name__ == "__main__":
     failures = [(c, r) for c, ok, r in outcomes if not ok]
     print(f"Passed {len(outcomes) - len(failures)}/{len(outcomes)} C99 libm cases")
     for case, reason in failures:
-        print(f"[FAIL] {case.testid} ({case.func_name}): {reason}")
+        print(f"[FAIL] {case.testid} ({case.func_name}): {reason}"}
+    

@@ -38,6 +38,6 @@ if(CMATH_BUILD_TESTS)
     add_test(
         NAME cmath_reference_conformance
         COMMAND cmath_conformance_runner
-                ${CMAKE_CURRENT_SOURCE_DIR}/cmath/tests/conformance/cmath_reference.mth
+                ${CMAKE_CURRENT_SOURCE_DIR}/cmath/tests/conformance/cmath_reference.math
     )
 endif()
