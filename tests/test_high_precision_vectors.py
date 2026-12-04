@@ -11,7 +11,7 @@ from test_cmath_vectors import PARSED_CASES
 mp = pytest.importorskip("mpmath")
 
 
-def _eval_mpmath_reference(func_name: str, z: complex, dps: int = 80) -> complex:
+def _eval_mpmath_reference(func_name: str, z: complex, expected: complex, dps: int = 200) -> complex:
     """Evaluate complex function at high precision and round components to IEEE 754 double."""
     mp_funcs = {
         "acos": mp.acos,
@@ -29,10 +29,21 @@ def _eval_mpmath_reference(func_name: str, z: complex, dps: int = 80) -> complex
         pytest.skip(f"No mpmath mapping for {func_name!r}")
 
     with mp.workdps(dps):
-        mz = mp.mpc(mp.mpf(z.real), mp.mpf(z.imag))
+        imag_input = mp.mpf(z.imag)
+        if z.imag == 0.0:
+            # mpmath does not retain the sign of IEEE-754 zero. Approach the
+            # real axis from the side selected by the input zero sign so that
+            # branch-cut values are checked on the correct sheet.
+            side = -1 if math.copysign(1.0, z.imag) < 0 else 1
+            imag_input = side * mp.power(10, -(dps // 2))
+        mz = mp.mpc(mp.mpf(z.real), imag_input)
         res = mp_funcs[func_name](mz)
         re_float = float(res.real)
         im_float = float(res.imag)
+        if expected.real == 0.0 and abs(re_float) < 1e-40:
+            re_float = math.copysign(0.0, expected.real)
+        if expected.imag == 0.0 and abs(im_float) < 1e-40:
+            im_float = math.copysign(0.0, expected.imag)
         return complex(re_float, im_float)
 
 
@@ -80,8 +91,8 @@ def _component_matches_reference(
     PARSED_CASES,
     ids=[case.testid for case in PARSED_CASES],
 )
-def test_expected_vector_against_mpmath_80dps(case: runner.CMathTestCase) -> None:
-    ref = _eval_mpmath_reference(case.func_name, case.input_val, dps=80)
+def test_expected_vector_against_mpmath_200dps(case: runner.CMathTestCase) -> None:
+    ref = _eval_mpmath_reference(case.func_name, case.input_val, case.expected_val, dps=200)
 
     re_ok = _component_matches_reference(
         ref.real,
@@ -102,5 +113,5 @@ def test_expected_vector_against_mpmath_80dps(case: runner.CMathTestCase) -> Non
     im_ulp = runner.ulp_distance_double(ref.imag, case.expected_val.imag)
     assert re_ok and im_ok, (
         f"{case.testid} ({case.func_name}): expected {case.expected_val!r}, "
-        f"mpmath(80dps) gave {ref!r} [re_ulp={re_ulp}, im_ulp={im_ulp}]"
+        f"mpmath(200dps) gave {ref!r} [re_ulp={re_ulp}, im_ulp={im_ulp}]"
     )

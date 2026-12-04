@@ -1,5 +1,7 @@
 #include "cmath/complex.hxx"
 
+#include <limits>
+
 namespace cmathx {
 namespace {
 
@@ -162,7 +164,19 @@ Complex acos(Complex value) noexcept {
 }
 Complex atan(Complex value) noexcept { return from_std(std::atan(to_std(value))); }
 Complex asinh(Complex value) noexcept { return from_std(std::asinh(to_std(value))); }
-Complex acosh(Complex value) noexcept { return from_std(std::acosh(to_std(value))); }
+Complex acosh(Complex value) noexcept {
+    // Preserve C99 Annex G special-value results across standard libraries.
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double infinity = std::numeric_limits<double>::infinity();
+    if (std::isnan(value.imag)) {
+        if (std::isinf(value.real)) return {infinity, nan};
+        if (std::isfinite(value.real)) return {nan, nan};
+    }
+    if (std::isnan(value.real) && std::isinf(value.imag)) {
+        return {infinity, nan};
+    }
+    return from_std(std::acosh(to_std(value)));
+}
 Complex atanh(Complex value) noexcept { return from_std(std::atanh(to_std(value))); }
 
 } // namespace cmathx
