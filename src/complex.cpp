@@ -167,7 +167,7 @@ Complex cos(Complex value) noexcept {
     }
     if (std::isinf(y)) {
         if (std::isfinite(x)) {
-            if (x == 0.0) return {inf, 0.0};
+            if (x == 0.0) return {inf, -0.0};
             return {std::copysign(inf, std::cos(x)),
                     std::copysign(inf, -std::sin(x) * y)};
         }
