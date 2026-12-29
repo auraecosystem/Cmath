@@ -1,0 +1,14 @@
+interface operator(+)
+    module procedure tensor_add
+end interface
+
+function tensor_add(a,b) result(c)
+
+    type(tensor), intent(in) :: a,b
+    type(tensor) :: c
+
+    allocate(c%data(size(a%data)))
+
+    c%data = a%data + b%data
+
+end function
